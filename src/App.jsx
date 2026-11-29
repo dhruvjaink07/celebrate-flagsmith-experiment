@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   initFlagsmithSDK,
   resolveCtaVariant,
@@ -9,7 +9,11 @@ import {
 } from './flagsmith';
 
 export default function App() {
-  const [view, setView] = useState(() => (window.location.hash === '#results' ? 'results' : 'landing'));
+  const [view, setView] = useState(() => {
+    if (window.location.hash === '#results') return 'results';
+    if (window.location.hash === '#video') return 'video';
+    return 'landing';
+  });
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [visitorId, setVisitorId] = useState('');
@@ -21,6 +25,12 @@ export default function App() {
     cta_click: 0,
     waitlist_signup: 0,
   });
+
+  // Interactive Live Preview Custom Copy state
+  const [customCtaText, setCustomCtaText] = useState('Plan my celebration in 2 minutes');
+  const [testClickCount, setTestClickCount] = useState(0);
+
+  const videoRef = useRef(null);
 
   const logEvent = (name, details = {}) => {
     const entry = {
@@ -38,7 +48,9 @@ export default function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      setView(window.location.hash === '#results' ? 'results' : 'landing');
+      if (window.location.hash === '#results') setView('results');
+      else if (window.location.hash === '#video') setView('video');
+      else setView('landing');
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
@@ -67,7 +79,9 @@ export default function App() {
 
   const navigateTo = (targetView) => {
     setView(targetView);
-    window.location.hash = targetView === 'results' ? '#results' : '';
+    if (targetView === 'results') window.location.hash = '#results';
+    else if (targetView === 'video') window.location.hash = '#video';
+    else window.location.hash = '';
   };
 
   const handleCtaClick = async () => {
@@ -101,6 +115,19 @@ export default function App() {
     logEvent('variant_switched', { newVariant: resolved });
   };
 
+  const seekVideoTo = (seconds) => {
+    if (videoRef.current) {
+      videoRef.current.currentTime = seconds;
+      videoRef.current.play();
+    }
+  };
+
+  const handleCustomCtaTest = async () => {
+    setTestClickCount((c) => c + 1);
+    await trackEvent('cta_click', { variant: 'custom_preview', copy: customCtaText, visitorId });
+    logEvent('cta_click', { variant: 'custom_preview', copy: customCtaText });
+  };
+
   return (
     <div className="app-container">
       <header>
@@ -108,12 +135,18 @@ export default function App() {
           <span>✨</span> Celebrate
         </div>
 
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <nav style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
           <button
             className={`nav-link ${view === 'landing' ? 'active' : ''}`}
             onClick={() => navigateTo('landing')}
           >
             Landing Page
+          </button>
+          <button
+            className={`nav-link ${view === 'video' ? 'active' : ''}`}
+            onClick={() => navigateTo('video')}
+          >
+            🎬 Launch Video & Studio
           </button>
           <button
             className={`nav-link ${view === 'results' ? 'active' : ''}`}
@@ -136,7 +169,7 @@ export default function App() {
         </nav>
       </header>
 
-      {view === 'landing' ? (
+      {view === 'landing' && (
         <main>
           <section className="hero">
             <h1>
@@ -250,8 +283,108 @@ export default function App() {
             </section>
           )}
         </main>
-      ) : (
-        /* Results Section (Milestone 5) */
+      )}
+
+      {view === 'video' && (
+        <main className="video-view-container">
+          <div className="results-header">
+            <h1>Launch Video & Interactive Studio</h1>
+            <p>Built with Hyperframes + Flagsmith Experimentation</p>
+          </div>
+
+          {/* Video Player */}
+          <div className="video-player-wrapper">
+            <video
+              ref={videoRef}
+              className="video-player-element"
+              controls
+              playsInline
+              poster="./demo-poster.jpg"
+              src="./demo-video.mp4"
+            />
+          </div>
+
+          {/* Chapters / Timeline Scrubber */}
+          <div className="chapters-grid">
+            <button className="chapter-btn" onClick={() => seekVideoTo(0)}>
+              <span className="chapter-time">0:00 — THE HOOK</span>
+              <span className="chapter-title">Which CTA Converts?</span>
+            </button>
+            <button className="chapter-btn" onClick={() => seekVideoTo(3.7)}>
+              <span className="chapter-time">0:04 — FLAGSMITH</span>
+              <span className="chapter-title">Multivariate Flag</span>
+            </button>
+            <button className="chapter-btn" onClick={() => seekVideoTo(8.0)}>
+              <span className="chapter-time">0:08 — TELEMETRY</span>
+              <span className="chapter-title">Live Clicks & Events</span>
+            </button>
+            <button className="chapter-btn" onClick={() => seekVideoTo(13.0)}>
+              <span className="chapter-time">0:13 — RESULTS</span>
+              <span className="chapter-title">A/B Conversion Data</span>
+            </button>
+          </div>
+
+          {/* Interactive UI Copy Editor & Live Preview */}
+          <div className="interactive-editor-card">
+            <h2>🎨 Live UI Copy & Variant Studio</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '1rem' }}>
+              Experiment with button copy variations in real time. Click to test the conversion telemetry stream.
+            </p>
+
+            <div className="editor-controls">
+              <input
+                type="text"
+                className="editor-input"
+                value={customCtaText}
+                onChange={(e) => setCustomCtaText(e.target.value)}
+                placeholder="Type any test copy..."
+              />
+              <button
+                className="waitlist-btn"
+                onClick={() => setCustomCtaText('Plan my celebration in 2 minutes')}
+              >
+                Preset: Benefit
+              </button>
+              <button
+                className="waitlist-btn"
+                style={{ background: '#334155' }}
+                onClick={() => setCustomCtaText('Get started')}
+              >
+                Preset: Generic
+              </button>
+            </div>
+
+            <div className="preview-stage">
+              <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>LIVE BUTTON PREVIEW</span>
+              <button
+                className="btn-cta"
+                onClick={handleCustomCtaTest}
+                style={{ fontSize: '1.25rem', padding: '1rem 2.5rem' }}
+              >
+                {customCtaText || 'Click here'}
+              </button>
+              <span style={{ fontSize: '0.85rem', color: '#34d399' }}>
+                Clicks tested: <strong>{testClickCount}</strong> (Dispatches <code>cta_click</code> to Flagsmith)
+              </span>
+            </div>
+          </div>
+
+          {/* Hyperframes Desktop & Local Studio Details */}
+          <div className="results-card">
+            <h2>💻 Edit Composition Code in Hyperframes Studio</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: '1.6' }}>
+              The video is 100% code-driven (GSAP + HTML5 + CSS) inside <code>brag-output/composition/</code>. You can launch the interactive Hyperframes Preview Studio locally to inspect keyframes, scrub audio waveforms, and edit animations in real-time:
+            </p>
+
+            <div className="studio-command-box">
+              <code>npm run video:preview</code>
+              <span style={{ color: '#94a3b8', fontSize: '0.8rem' }}>Starts Studio on port 3002</span>
+            </div>
+          </div>
+        </main>
+      )}
+
+      {view === 'results' && (
         <main className="results-container">
           <div className="results-header">
             <h1>Flagsmith Experiment Results</h1>
@@ -360,18 +493,18 @@ export default function App() {
         <div style={{ marginTop: '0.75rem', fontSize: '0.8rem', color: '#64748b' }}>
           Visitor ID: <code style={{ color: '#94a3b8' }}>{visitorId || 'initializing...'}</code> | Flag Variant: <code style={{ color: '#a5b4fc' }}>{variant}</code> ("{ctaText}")
         </div>
-        <div style={{ marginTop: '0.5rem', display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
+        <div style={{ marginTop: '0.5rem', display: 'flex', gap: '0.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button
             onClick={() => handleLocalVariantToggle('control')}
             style={{ fontSize: '0.7rem', padding: '2px 8px', background: '#1e293b', border: '1px solid #334155', color: '#cbd5e1', borderRadius: '4px', cursor: 'pointer' }}
           >
-            Force Control
+            Test Control ("Get started")
           </button>
           <button
             onClick={() => handleLocalVariantToggle('benefit')}
             style={{ fontSize: '0.7rem', padding: '2px 8px', background: '#1e293b', border: '1px solid #334155', color: '#cbd5e1', borderRadius: '4px', cursor: 'pointer' }}
           >
-            Force Benefit
+            Test Benefit ("Plan my celebration in 2 minutes")
           </button>
           <button
             onClick={() => handleLocalVariantToggle('reset')}
