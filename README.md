@@ -8,6 +8,15 @@
 - 🌐 **Live Public URL**: [https://dhruvjaink07.github.io/celebrate-flagsmith-experiment/](https://dhruvjaink07.github.io/celebrate-flagsmith-experiment/)
 - 📊 **Live A/B Results Dashboard**: [https://dhruvjaink07.github.io/celebrate-flagsmith-experiment/#results](https://dhruvjaink07.github.io/celebrate-flagsmith-experiment/#results)
 - 🐙 **GitHub Repository**: [https://github.com/dhruvjaink07/celebrate-flagsmith-experiment](https://github.com/dhruvjaink07/celebrate-flagsmith-experiment)
+- 🎬 **Demo Video**: [`brag-output/brag.mp4`](brag-output/brag.mp4) *(Rendered with Hyperframes)*
+
+---
+
+## 📹 Video Preview
+
+![Celebrate Flagsmith Launch Video](brag-output/brag.jpg)
+
+The 18-second launch demo video is rendered and available at [`brag-output/brag.mp4`](brag-output/brag.mp4).
 
 ---
 
@@ -97,21 +106,10 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ---
 
-## 📸 Screenshots
-
-| Landing Page (Control: "Get started") | Landing Page (Treatment: "Plan my celebration in 2 minutes") |
-| :---: | :---: |
-| ![Control Variant](https://raw.githubusercontent.com/dhruvjaink07/celebrate-flagsmith-experiment/main/screenshots/control.png) | ![Benefit Variant](https://raw.githubusercontent.com/dhruvjaink07/celebrate-flagsmith-experiment/main/screenshots/benefit.png) |
-
-| Flagsmith Experiment Dashboard | Real-Time Telemetry Feed |
-| :---: | :---: |
-| ![Flagsmith Dashboard](https://raw.githubusercontent.com/dhruvjaink07/celebrate-flagsmith-experiment/main/screenshots/dashboard.png) | ![Telemetry Feed](https://raw.githubusercontent.com/dhruvjaink07/celebrate-flagsmith-experiment/main/screenshots/events.png) |
-
----
-
 ## 🛠️ Tech Stack
 
 - **Framework**: React 18 + Vite
 - **Feature Flags & Experimentation**: `@flagsmith/flagsmith` (JavaScript/React SDK)
+- **Video Production**: Hyperframes + `/brag` (GSAP, FFmpeg)
 - **Deployment**: GitHub Pages via GitHub Actions CI/CD
-- **Styling**: Modern Vanilla CSS (Zero bloated UI dependencies)
+- **Styling**: Modern Vanilla CSS

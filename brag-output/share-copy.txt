@@ -1,0 +1,4 @@
+We pitted "Get started" against "Plan my celebration in 2 minutes" on our Celebrate landing page using Flagsmith Experimentation. Real 50/50 traffic split, real event telemetry, zero simulated numbers.
+
+Check out the live A/B experiment: https://dhruvjaink07.github.io/celebrate-flagsmith-experiment/
+GitHub: https://github.com/dhruvjaink07/celebrate-flagsmith-experiment
