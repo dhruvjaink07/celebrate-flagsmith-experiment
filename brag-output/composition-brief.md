@@ -42,6 +42,6 @@ Create an 18-second launch video for Celebrate highlighting its live A/B experim
 4. Scene 4: Real Results & Call to Action (13.0s – 18.0s) — Metrics table, GitHub & Live URL
 
 ## Audio
-- Music: `assets/music/happy-beats-business-moves-vol-11-by-ende-dot-app.mp3`
+- Music: `assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3` (warm, celebratory acoustic guitar pop groove)
 - Music treatment: Smooth fade-in, steady pulse, fade out over the final 1.5 seconds.
 - Beat locks: 1.60s, 3.70s, 5.80s, 8.96s, 12.65s, 17.39s.

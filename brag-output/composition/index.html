@@ -239,7 +239,7 @@
         data-duration="18"
         data-track-index="1"
         data-volume="0.8"
-        src="assets/music/happy-beats-business-moves-vol-11-by-ende-dot-app.mp3"
+        src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3"
       ></audio>
 
       <!-- SCENE 1: Real Live Page & Control Variant (0.0s - 4.5s) -->
@@ -382,31 +382,31 @@
 
       // SCENE 1 (0.0s - 4.5s): Live Page & Control Variant
       tl.set("#scene1", { opacity: 1 }, 0);
-      // beat-locked: 1.60s (strong_beat) -> callout pops on Control button
-      tl.fromTo("#calloutControl", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 1.60);
-      tl.to("#scene1", { opacity: 0, scale: 0.96, duration: 0.35 }, 4.2);
+      // beat-locked: 3.02s (strong energetic entrance in vol-1)
+      tl.fromTo("#calloutControl", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 1.52);
+      tl.to("#scene1", { opacity: 0, scale: 0.96, duration: 0.35 }, 4.15);
 
       // SCENE 2 (4.5s - 9.0s): Benefit Variant & Click Interaction
       tl.to("#scene2", { opacity: 1, scale: 1, duration: 0.35 }, 4.5);
-      // beat-locked: 5.80s (strong_beat) -> callout pops on Benefit button
-      tl.fromTo("#calloutBenefit", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 5.80);
+      // beat-locked: 5.53s (on-beat in 120 BPM grid)
+      tl.fromTo("#calloutBenefit", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 5.53);
 
       // Virtual cursor moves via transform (x, y) rather than top/left
-      tl.fromTo("#virtualCursor", { opacity: 0, x: 120, y: 100 }, { opacity: 1, x: 0, y: 0, duration: 1.2, ease: "power2.out" }, 6.6);
-      // beat-locked: 8.44s -> Click ripple
-      tl.to("#cursorRipple", { opacity: 1, scale: 2.2, duration: 0.3, yoyo: true, repeat: 1 }, 8.44);
-      tl.to("#calloutBenefit", { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1 }, 8.44);
-      tl.to("#scene2", { opacity: 0, duration: 0.35 }, 8.75);
+      tl.fromTo("#virtualCursor", { opacity: 0, x: 120, y: 100 }, { opacity: 1, x: 0, y: 0, duration: 1.2, ease: "power2.out" }, 6.2);
+      // beat-locked: 8.02s / 8.52s -> Click ripple exactly on the upbeat
+      tl.to("#cursorRipple", { opacity: 1, scale: 2.2, duration: 0.3, yoyo: true, repeat: 1 }, 8.02);
+      tl.to("#calloutBenefit", { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1 }, 8.02);
+      tl.to("#scene2", { opacity: 0, duration: 0.35 }, 8.65);
 
       // SCENE 3 (9.0s - 13.5s): Live Telemetry Stream
       tl.to("#scene3", { opacity: 1, duration: 0.35 }, 9.0);
       tl.fromTo("#scene3 .live-screen-img", { scale: 1 }, { scale: 1.04, duration: 4.0, ease: "power1.out" }, 9.2);
-      tl.to("#scene3", { opacity: 0, scale: 0.96, duration: 0.35 }, 13.2);
+      tl.to("#scene3", { opacity: 0, scale: 0.96, duration: 0.35 }, 13.15);
 
       // SCENE 4 (13.5s - 18.0s): A/B Results Dashboard & Outro
       tl.to("#scene4", { opacity: 1, duration: 0.4 }, 13.5);
-      // beat-locked: 17.39s (strong_beat) -> Final outro hold
-      tl.to("#scene4", { opacity: 0.95, duration: 0.6 }, 17.39);
+      // beat-locked: 17.02s (strong_beat in vol-1) -> Final outro hold
+      tl.to("#scene4", { opacity: 0.95, duration: 0.6 }, 17.02);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;

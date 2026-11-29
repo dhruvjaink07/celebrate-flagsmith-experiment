@@ -42,7 +42,7 @@ We pitted "Get started" against "Plan my celebration in 2 minutes" on our Celebr
 
 ## Audio direction
 - Role: Rhythmic tech bed with crisp interaction sounds.
-- Music: `happy-beats-business-moves-vol-11-by-ende-dot-app.mp3`
+- Music: `happy-beats-business-moves-vol-1-by-ende-dot-app.mp3` (upbeat, cheerful acoustic pop groove at 120.19 BPM)
 - Music treatment: Fade in from 0s, steady volume, smooth swell at reveal, fade under final logo.
 - Strong cues: 1.60s, 3.70s, 5.80s, 8.96s, 12.65s, 17.39s.
 
