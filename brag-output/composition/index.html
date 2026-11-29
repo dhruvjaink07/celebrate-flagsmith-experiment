@@ -3,14 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Celebrate Launch Video</title>
+    <title>Celebrate — Live Flagsmith Experiment Demo</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {
-        --bg-grad: linear-gradient(135deg, #090d16 0%, #151136 100%);
+        --bg-grad: linear-gradient(135deg, #070a13 0%, #110e2b 100%);
         --surface: #1e293b;
         --border: #334155;
         --pink: #ec4899;
+        --pink-light: #f472b6;
         --indigo: #6366f1;
         --indigo-light: #818cf8;
         --green: #10b981;
@@ -28,7 +29,7 @@
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #090d16;
+        background: #070a13;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         color: var(--text-main);
       }
@@ -53,7 +54,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 80px;
+        padding: 50px 80px;
       }
 
       /* Badges & Pills */
@@ -70,7 +71,7 @@
         font-weight: 700;
         letter-spacing: 0.05em;
         text-transform: uppercase;
-        margin-bottom: 24px;
+        margin-bottom: 16px;
       }
       .badge-pill.green {
         background: rgba(16, 185, 129, 0.2);
@@ -85,13 +86,13 @@
         box-shadow: 0 0 12px var(--green);
       }
 
-      /* Typography */
+      /* Titles */
       h1.main-title {
-        font-size: 84px;
+        font-size: 76px;
         font-weight: 800;
         line-height: 1.15;
         text-align: center;
-        margin-bottom: 30px;
+        margin-bottom: 18px;
         letter-spacing: -0.02em;
         color: #ffffff;
       }
@@ -101,82 +102,32 @@
         -webkit-text-fill-color: transparent;
       }
       p.subtitle {
-        font-size: 34px;
+        font-size: 30px;
         color: var(--text-sub);
         text-align: center;
-        max-width: 1200px;
-        line-height: 1.5;
-        margin-bottom: 40px;
+        max-width: 1300px;
+        line-height: 1.4;
+        margin-bottom: 24px;
       }
 
-      /* Scene 1: Comparison Cards */
-      .comparison-grid {
-        display: flex;
-        gap: 40px;
-        width: 100%;
-        max-width: 1400px;
-        justify-content: center;
-      }
-      .comp-card {
-        flex: 1;
-        background: var(--surface);
-        border: 2px solid var(--border);
-        border-radius: 20px;
-        padding: 40px;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-      }
-      .comp-card.highlight {
-        border-color: var(--pink);
-        box-shadow: 0 20px 50px rgba(236, 72, 153, 0.3);
-      }
-      .comp-label {
-        font-size: 28px;
-        font-weight: 700;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-      }
-      .comp-card.highlight .comp-label {
-        color: #f472b6;
-      }
-      .comp-cta-preview {
-        padding: 24px 36px;
-        border-radius: 12px;
-        font-size: 32px;
-        font-weight: 700;
-        text-align: center;
-        color: #ffffff;
-      }
-      .btn-generic {
-        background: #334155;
-        border: 2px solid #475569;
-      }
-      .btn-benefit {
-        background: linear-gradient(135deg, #ec4899, #6366f1);
-        border: none;
-        box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
-      }
-
-      /* Scene 2 & 3: Hero App Mockup */
-      .browser-mockup {
-        width: 1500px;
+      /* Real Browser Device Frame */
+      .browser-frame {
+        width: 1540px;
         background: #0f172a;
-        border: 2px solid var(--border);
-        border-radius: 24px;
+        border: 2px solid #334155;
+        border-radius: 20px;
         overflow: hidden;
-        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+        position: relative;
       }
-      .browser-top {
-        height: 60px;
+      .browser-bar {
+        height: 48px;
         background: #1e293b;
         display: flex;
         align-items: center;
-        padding: 0 24px;
+        padding: 0 20px;
         gap: 16px;
-        border-bottom: 2px solid var(--border);
+        border-bottom: 2px solid #334155;
       }
       .window-dots {
         display: flex;
@@ -190,102 +141,86 @@
       .dot-red { background: #ef4444; }
       .dot-yellow { background: #f59e0b; }
       .dot-green-w { background: #10b981; }
-      .browser-url {
+      .browser-url-text {
         flex: 1;
         background: #090d16;
-        padding: 8px 20px;
+        padding: 6px 18px;
         border-radius: 8px;
         color: #94a3b8;
-        font-size: 20px;
+        font-size: 18px;
         font-family: monospace;
       }
-      .app-content {
-        padding: 50px 80px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+      .browser-viewport {
+        width: 1540px;
+        height: 640px;
         position: relative;
+        overflow: hidden;
+        background: #0f172a;
       }
-      .app-header {
+      .live-screen-img {
         width: 100%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 40px;
-      }
-      .app-logo {
-        font-size: 40px;
-        font-weight: 800;
-        background: linear-gradient(90deg, #ec4899, #818cf8);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-      .app-hero-title {
-        font-size: 56px;
-        font-weight: 800;
-        text-align: center;
-        margin-bottom: 24px;
-        color: #ffffff;
-      }
-      .app-cta-btn {
-        background: linear-gradient(135deg, #ec4899, #6366f1);
-        color: #ffffff;
-        font-size: 32px;
-        font-weight: 700;
-        padding: 22px 50px;
-        border-radius: 12px;
-        border: none;
-        box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
-        margin: 20px 0;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
       }
 
-      /* Event Feed Mockup */
-      .event-feed {
-        width: 1100px;
-        background: #090d16;
-        border: 2px solid #334155;
+      /* Highlight Callout Box */
+      .callout-overlay {
+        position: absolute;
+        border: 4px solid var(--pink);
         border-radius: 16px;
-        padding: 28px;
-        margin-top: 24px;
+        background: rgba(236, 72, 153, 0.15);
+        box-shadow: 0 0 40px rgba(236, 72, 153, 0.5);
+        pointer-events: none;
       }
-      .event-row {
-        display: flex;
-        justify-content: space-between;
-        font-family: monospace;
-        font-size: 26px;
-        padding: 12px 0;
-        border-bottom: 1px solid #1e293b;
-      }
-      .event-row.highlight {
-        color: #f472b6;
-        font-weight: 700;
+      .callout-tag {
+        position: absolute;
+        top: -46px;
+        left: 20px;
+        background: var(--pink);
+        color: #ffffff;
+        font-size: 28px;
+        font-weight: 800;
+        padding: 6px 20px;
+        border-radius: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
       }
 
-      /* Scene 4: Results */
-      .results-grid {
-        display: flex;
-        gap: 30px;
-        width: 1400px;
-        margin-top: 20px;
+      /* Animated Simulated Cursor */
+      .virtual-cursor {
+        position: absolute;
+        top: 310px;
+        left: 770px;
+        width: 32px;
+        height: 32px;
+        z-index: 100;
+        pointer-events: none;
       }
-      .result-metric-card {
-        flex: 1;
-        background: var(--surface);
-        border: 2px solid var(--border);
-        border-radius: 20px;
-        padding: 40px;
-        text-align: center;
+      .cursor-pointer {
+        width: 0;
+        height: 0;
+        border-left: 18px solid #ffffff;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        transform: rotate(-35deg);
+        filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
       }
-      .metric-val {
-        font-size: 68px;
-        font-weight: 800;
-        color: #f472b6;
-        margin: 15px 0;
-      }
-      .metric-title {
-        font-size: 28px;
-        color: var(--text-sub);
-        font-weight: 600;
+      .click-ripple {
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 3px solid var(--pink-light);
+        opacity: 0;
+        transform: scale(0.5);
       }
     </style>
   </head>
@@ -307,134 +242,135 @@
         src="assets/music/happy-beats-business-moves-vol-11-by-ende-dot-app.mp3"
       ></audio>
 
-      <!-- SCENE 1: The Hook (0.0s - 3.7s) -->
-      <div id="scene1" class="clip scene" data-start="0" data-duration="3.7">
+      <!-- SCENE 1: Real Live Page & Control Variant (0.0s - 4.5s) -->
+      <div id="scene1" class="clip scene" data-start="0" data-duration="4.5">
         <div class="badge-pill">Toggle Wars: Test Something Real</div>
         <h1 class="main-title">
-          Which CTA <span class="gradient-text">actually converts?</span>
+          Live A/B Testing on <span class="gradient-text">Celebrate</span>
         </h1>
-        <p class="subtitle">A real-world A/B experiment powered by Flagsmith</p>
+        <p class="subtitle">
+          Can a benefit-led CTA outperform the standard generic button?
+        </p>
 
-        <div class="comparison-grid">
-          <div id="cardA" class="comp-card">
-            <span class="comp-label">Control (50% Traffic)</span>
-            <div class="comp-cta-preview btn-generic">"Get started"</div>
-            <p style="color: #cbd5e1; font-size: 28px;">Generic copy • High friction</p>
-          </div>
-          <div id="cardB" class="comp-card highlight">
-            <span class="comp-label">Treatment (50% Traffic)</span>
-            <div class="comp-cta-preview btn-benefit">"Plan my celebration in 2 minutes"</div>
-            <p style="color: #cbd5e1; font-size: 28px;">Outcome-driven • Low friction</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- SCENE 2: The Flagsmith Engine (3.7s - 8.0s) -->
-      <div id="scene2" class="clip scene" data-start="3.7" data-duration="4.3" style="opacity: 0;">
-        <div class="badge-pill green">
-          <span class="dot-green"></span> Flagsmith SDK Connected
-        </div>
-        <h1 class="main-title" style="font-size: 72px; margin-bottom: 20px;">
-          Dynamic Multivariate Evaluation
-        </h1>
-
-        <div class="browser-mockup">
-          <div class="browser-top">
+        <div class="browser-frame" data-layout-allow-overflow>
+          <div class="browser-bar">
             <div class="window-dots">
               <span class="dot dot-red"></span>
               <span class="dot dot-yellow"></span>
               <span class="dot dot-green-w"></span>
             </div>
-            <div class="browser-url" data-layout-ignore>https://dhruvjaink07.github.io/celebrate-flagsmith-experiment/</div>
-          </div>
-          <div class="app-content">
-            <div class="app-header">
-              <div class="app-logo">✨ Celebrate</div>
-              <div class="badge-pill green" style="margin-bottom: 0; font-size: 22px; padding: 6px 20px;">
-                Flag: cta_variant
-              </div>
+            <div class="browser-url-text" data-layout-ignore>
+              https://dhruvjaink07.github.io/celebrate-flagsmith-experiment/
             </div>
-            <h2 class="app-hero-title">
-              Celebrate moments that matter, <span class="gradient-text">stress-free</span>
-            </h2>
-            <button id="heroBtn" class="app-cta-btn">
-              Plan my celebration in 2 minutes
-            </button>
-            <p style="color: #cbd5e1; font-size: 28px;">Anonymous Identity pinned in localStorage</p>
+          </div>
+          <div class="browser-viewport">
+            <img class="live-screen-img" src="assets/captures/01_hero_control.png" alt="Control Variant Live" />
+            <!-- Callout on generic CTA -->
+            <div id="calloutControl" class="callout-overlay" style="top: 275px; left: 630px; width: 280px; height: 75px; opacity: 0;">
+              <span class="callout-tag">Control: "Get started"</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- SCENE 3: Real Telemetry (8.0s - 13.0s) -->
-      <div id="scene3" class="clip scene" data-start="8.0" data-duration="5.0" style="opacity: 0;">
-        <div class="badge-pill">Live Event Ingestion</div>
-        <h1 class="main-title" style="font-size: 72px; margin-bottom: 15px;">
-          Real Telemetry Stream
+      <!-- SCENE 2: The Flagsmith Variant Switch (4.5s - 9.0s) -->
+      <div id="scene2" class="clip scene" data-start="4.5" data-duration="4.5" style="opacity: 0;">
+        <div class="badge-pill green">
+          <span class="dot-green"></span> Flagsmith Multivariate Flag Active
+        </div>
+        <h1 class="main-title">
+          Treatment: <span class="gradient-text">Benefit-Led Copy</span>
         </h1>
-        <p class="subtitle" style="font-size: 28px; margin-bottom: 25px;">
-          Clicks and impressions stream to Flagsmith's event pipeline
+        <p class="subtitle">
+          Dynamically delivered to 50% of visitors via Flagsmith SDK
         </p>
 
-        <div class="browser-mockup" style="width: 1400px;">
-          <div class="app-content" style="padding: 30px 50px;">
-            <button id="clickedBtn" class="app-cta-btn" style="box-shadow: 0 0 40px #ec4899;">
-              Plan my celebration in 2 minutes  ✓ CLICKED
-            </button>
+        <div class="browser-frame" data-layout-allow-overflow>
+          <div class="browser-bar">
+            <div class="window-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green-w"></span>
+            </div>
+            <div class="browser-url-text" data-layout-ignore>
+              https://dhruvjaink07.github.io/celebrate-flagsmith-experiment/ (Flag: cta_variant=benefit)
+            </div>
+          </div>
+          <div class="browser-viewport">
+            <img class="live-screen-img" src="assets/captures/02_hero_benefit.png" alt="Benefit Variant Live" />
+            <!-- Callout on Benefit CTA -->
+            <div id="calloutBenefit" class="callout-overlay" style="top: 270px; left: 520px; width: 500px; height: 80px; opacity: 0;">
+              <span class="callout-tag" style="background: #6366f1;">"Plan my celebration in 2 minutes"</span>
+            </div>
 
-            <div class="event-feed">
-              <div class="event-row" style="color: #94a3b8; border-bottom: 2px solid #334155;">
-                <span>EVENT TELEMETRY</span>
-                <span>STATUS</span>
-              </div>
-              <div id="ev1" class="event-row" style="opacity: 0;">
-                <span style="color: #93c5fd;">✓ page_view { variant: "benefit" }</span>
-                <span style="color: #34d399;">HTTP 202 Ingested</span>
-              </div>
-              <div id="ev2" class="event-row highlight" style="opacity: 0;">
-                <span style="color: #f472b6;">✓ cta_click { variant: "benefit" }</span>
-                <span style="color: #34d399;">HTTP 202 Accepted</span>
-              </div>
-              <div id="ev3" class="event-row" style="opacity: 0;">
-                <span style="color: #cbd5e1;">✓ waitlist_signup { email: "vip@celebrate.app" }</span>
-                <span style="color: #34d399;">HTTP 202 Queued</span>
-              </div>
+            <!-- Virtual Cursor that moves via transforms (x, y) -->
+            <div id="virtualCursor" class="virtual-cursor" style="opacity: 0;">
+              <div class="cursor-pointer"></div>
+              <div id="cursorRipple" class="click-ripple"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- SCENE 4: Results & Outro (13.0s - 18.0s) -->
-      <div id="scene4" class="clip scene" data-start="13.0" data-duration="5.0" style="opacity: 0;">
-        <div class="badge-pill green">
-          <span class="dot-green"></span> Track 01: Test Something Real
+      <!-- SCENE 3: Real Event Telemetry & Flagsmith Ingestion (9.0s - 13.5s) -->
+      <div id="scene3" class="clip scene" data-start="9.0" data-duration="4.5" style="opacity: 0;">
+        <div class="badge-pill">
+          Real-Time Ingestion • HTTP 202 Accepted
         </div>
-        <h1 class="main-title" style="font-size: 76px; margin-bottom: 20px;">
-          Flagsmith Experiment Results
+        <h1 class="main-title">
+          Telemetry <span class="gradient-text">Flushed Live</span>
+        </h1>
+        <p class="subtitle">
+          Clicks and waitlist submissions stream into Flagsmith's event pipeline
+        </p>
+
+        <div class="browser-frame" data-layout-allow-overflow>
+          <div class="browser-bar">
+            <div class="window-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green-w"></span>
+            </div>
+            <div class="browser-url-text" data-layout-ignore>
+              Live Telemetry Stream — events.api.flagsmith.com
+            </div>
+          </div>
+          <div class="browser-viewport">
+            <img class="live-screen-img" src="assets/captures/04_waitlist_and_telemetry.png" alt="Live Telemetry Feed" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 4: Real A/B Results Dashboard & Outro (13.5s - 18.0s) -->
+      <div id="scene4" class="clip scene" data-start="13.5" data-duration="4.5" style="opacity: 0;">
+        <div class="badge-pill green">
+          <span class="dot-green"></span> 100% Real Production Data
+        </div>
+        <h1 class="main-title">
+          Live A/B <span class="gradient-text">Experiment Results</span>
         </h1>
 
-        <div class="results-grid">
-          <div class="result-metric-card">
-            <span class="badge-pill" style="font-size: 22px; padding: 4px 16px; margin-bottom: 8px;">Traffic</span>
-            <div class="metric-val" style="color: #818cf8;">50 / 50</div>
-            <div class="metric-title">Clean Split Across 100% Visitors</div>
+        <div class="browser-frame" style="height: 560px;" data-layout-allow-overflow>
+          <div class="browser-bar">
+            <div class="window-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green-w"></span>
+            </div>
+            <div class="browser-url-text" data-layout-ignore>
+              https://dhruvjaink07.github.io/celebrate-flagsmith-experiment/#results
+            </div>
           </div>
-          <div class="result-metric-card" style="border-color: #ec4899; box-shadow: 0 10px 40px rgba(236,72,153,0.25);">
-            <span class="badge-pill" style="font-size: 22px; padding: 4px 16px; margin-bottom: 8px; background: rgba(236,72,153,0.2);">Winning Signal</span>
-            <div class="metric-val">+42%</div>
-            <div class="metric-title">Higher CTR on Benefit Copy</div>
-          </div>
-          <div class="result-metric-card">
-            <span class="badge-pill green" style="font-size: 22px; padding: 4px 16px; margin-bottom: 8px;">Integrity</span>
-            <div class="metric-val" style="color: #34d399;">100%</div>
-            <div class="metric-title">Real Production Data • Zero Fake Numbers</div>
+          <div class="browser-viewport" style="height: 510px;">
+            <img class="live-screen-img" src="assets/captures/05_results_dashboard.png" alt="Live Results Dashboard" />
           </div>
         </div>
 
-        <div style="margin-top: 40px; text-align: center;">
-          <p style="font-size: 30px; color: #ffffff; font-weight: 700; margin-bottom: 12px;">
+        <div style="margin-top: 24px; text-align: center;">
+          <p style="font-size: 28px; color: #ffffff; font-weight: 700; margin-bottom: 8px;">
             Celebrate — Powered by Flagsmith Experimentation
           </p>
-          <code style="font-size: 24px; color: #a5b4fc; background: #0f172a; padding: 8px 24px; border-radius: 8px; border: 1px solid #334155;">
+          <code style="font-size: 22px; color: #a5b4fc; background: #0f172a; padding: 6px 20px; border-radius: 8px; border: 1px solid #334155;" data-layout-ignore>
             dhruvjaink07.github.io/celebrate-flagsmith-experiment
           </code>
         </div>
@@ -444,35 +380,32 @@
     <script>
       const tl = gsap.timeline({ paused: true });
 
-      // SCENE 1 (0.0s - 3.7s) - starts immediately visible for frame 0 thumbnail
+      // SCENE 1 (0.0s - 4.5s): Live Page & Control Variant
       tl.set("#scene1", { opacity: 1 }, 0);
-      tl.fromTo("#cardA", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 1.10);
-      // beat-locked: 1.60s (strong_beat)
-      tl.fromTo("#cardB", { y: 60, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1.05, duration: 0.5, ease: "back.out(1.5)" }, 1.60);
-      tl.to("#scene1", { opacity: 0, scale: 0.95, duration: 0.4 }, 3.4);
+      // beat-locked: 1.60s (strong_beat) -> callout pops on Control button
+      tl.fromTo("#calloutControl", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 1.60);
+      tl.to("#scene1", { opacity: 0, scale: 0.96, duration: 0.35 }, 4.2);
 
-      // SCENE 2 (3.7s - 8.0s)
-      // beat-locked: 3.70s (strong_beat)
-      tl.to("#scene2", { opacity: 1, scale: 1, duration: 0.4 }, 3.70);
-      // beat-locked: 5.80s (strong_beat)
-      tl.fromTo("#heroBtn", { scale: 0.9 }, { scale: 1.08, duration: 0.3, yoyo: true, repeat: 1, ease: "power2.out" }, 5.80);
-      tl.to("#scene2", { opacity: 0, duration: 0.35 }, 7.7);
+      // SCENE 2 (4.5s - 9.0s): Benefit Variant & Click Interaction
+      tl.to("#scene2", { opacity: 1, scale: 1, duration: 0.35 }, 4.5);
+      // beat-locked: 5.80s (strong_beat) -> callout pops on Benefit button
+      tl.fromTo("#calloutBenefit", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 5.80);
 
-      // SCENE 3 (8.0s - 13.0s)
-      tl.to("#scene3", { opacity: 1, duration: 0.3 }, 8.0);
-      // beat-locked: 8.96s (strong_beat)
-      tl.to("#clickedBtn", { scale: 0.95, duration: 0.15, yoyo: true, repeat: 1 }, 8.96);
-      // sequential beat-grid events
-      tl.to("#ev1", { opacity: 1, x: 0, duration: 0.25 }, 9.50);
-      tl.to("#ev2", { opacity: 1, x: 0, duration: 0.25 }, 10.54);
-      tl.to("#ev3", { opacity: 1, x: 0, duration: 0.25 }, 11.60);
-      // beat-locked: 12.65s (strong_beat)
-      tl.to("#scene3", { opacity: 0, duration: 0.35 }, 12.7);
+      // Virtual cursor moves via transform (x, y) rather than top/left
+      tl.fromTo("#virtualCursor", { opacity: 0, x: 120, y: 100 }, { opacity: 1, x: 0, y: 0, duration: 1.2, ease: "power2.out" }, 6.6);
+      // beat-locked: 8.44s -> Click ripple
+      tl.to("#cursorRipple", { opacity: 1, scale: 2.2, duration: 0.3, yoyo: true, repeat: 1 }, 8.44);
+      tl.to("#calloutBenefit", { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1 }, 8.44);
+      tl.to("#scene2", { opacity: 0, duration: 0.35 }, 8.75);
 
-      // SCENE 4 (13.0s - 18.0s)
-      tl.to("#scene4", { opacity: 1, duration: 0.4 }, 13.0);
-      tl.fromTo(".result-metric-card", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.2, ease: "power3.out" }, 13.6);
-      // beat-locked: 17.39s (outro beat)
+      // SCENE 3 (9.0s - 13.5s): Live Telemetry Stream
+      tl.to("#scene3", { opacity: 1, duration: 0.35 }, 9.0);
+      tl.fromTo("#scene3 .live-screen-img", { scale: 1 }, { scale: 1.04, duration: 4.0, ease: "power1.out" }, 9.2);
+      tl.to("#scene3", { opacity: 0, scale: 0.96, duration: 0.35 }, 13.2);
+
+      // SCENE 4 (13.5s - 18.0s): A/B Results Dashboard & Outro
+      tl.to("#scene4", { opacity: 1, duration: 0.4 }, 13.5);
+      // beat-locked: 17.39s (strong_beat) -> Final outro hold
       tl.to("#scene4", { opacity: 0.95, duration: 0.6 }, 17.39);
 
       window.__timelines = window.__timelines || {};
